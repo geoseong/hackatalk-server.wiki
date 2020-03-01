@@ -18,7 +18,8 @@
   - after가 있고, pageSize가 없으면 limit 20 AND createdAt > **{after}**
   - user가 있고, after가 있고, pageSize가 있으면 limit **{pageSize}** AND createdAt > **{after}** AND [userProp] = **{user}**
 - MySQL Pagination
-  - 인덱스인 `id` 컬럼만 선택하는 limit 및 where 구문이 들어간 서브쿼리와 JOIN하는 것이 퍼포먼스가 가장 좋다고 한다.
+  - 인덱스인 `id` 컬럼만 선택하는 limit 및 where 구문이 들어간 서브쿼리와 JOIN하는 것
+  - WHERE절로 범위를 좁히고 ORDER BY로 정렬시킨 뒤, LIMIT를 써서 필요한 size만큼 쿼리하는 것
   - 참고한 자료
     - [KOR: MySQL LIMIT + Offset 쿼리 성능 문제](https://elky84.github.io/2018/10/05/mysql/)
     - [KOR: Pagination을 위한 최적화 SQL (LIMIT vs JOIN)](https://blog.lulab.net/database/optimize-pagination-sql-by-join-instead-of-limit/)
