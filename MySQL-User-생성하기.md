@@ -14,7 +14,7 @@ CREATE USER 'hackatalk'@'localhost' IDENTIFIED BY '{password}';
 
 ### 사용자에 사용권한 부여
 ```
-GRANT {TYPE_OF_PERMISSION} ON hackatalk.* TO hackatalk@'localhost';
+GRANT {TYPE_OF_PERMISSION} ON {DB_NAME}.* TO {USER_NAME}@'localhost';
 ```
 
 #### 참고: TYPE_OF_PERMISSION
