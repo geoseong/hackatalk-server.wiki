@@ -9,6 +9,30 @@
 - src/utils.js의 경로는 어디 있느냐?
   - [apollo fullstack-tutorial](https://github.com/apollographql/fullstack-tutorial) -> [start/server/src/utils.js](https://github.com/apollographql/fullstack-tutorial/blob/66431a74ab/start/server/src/utils.js)
 
+## Query
+- `user`, `pageSize`, `after` argument를 받은 것을 이용
+- `pageSize`의 type은 Int이고, 기본값은 20으로 한다
+- `after`의 type은 cursor로 한다
+- SQL Query
+  - after가 없고, pageSize가 없으면 limit 20
+  - after가 있고, pageSize가 없으면 limit 20 AND createdAt > **{after}**
+  - user가 있고, after가 있고, pageSize가 있으면 limit **{pageSize}** AND createdAt > **{after}** AND [userProp] = **{user}**
+- MySQL Pagination
+  - 인덱스인 `id` 컬럼만 선택하는 limit 및 where 구문이 들어간 서브쿼리와 JOIN하는 것이 퍼포먼스가 가장 좋다고 한다.
+    ```sql
+      SELECT id, xValue, yValue, zValue, createdAt
+      FROM (
+          SELECT id
+          FROM Position
+          LIMIT 2000000, 1000
+      ) q
+      JOIN Position p
+      ON p.id = q.id
+    ```
+  - 참고한 자료
+    - [MySQL LIMIT + Offset 쿼리 성능 문제](https://elky84.github.io/2018/10/05/mysql/)
+    - [Pagination을 위한 최적화 SQL (LIMIT vs JOIN)](https://blog.lulab.net/database/optimize-pagination-sql-by-join-instead-of-limit/)
+
 # Client
 ## Documents
 1) [Cursor-based](https://www.apollographql.com/docs/react/data/pagination/#cursor-based)
