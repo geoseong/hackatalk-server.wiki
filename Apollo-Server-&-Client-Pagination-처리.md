@@ -19,6 +19,9 @@
   - user가 있고, after가 있고, pageSize가 있으면 limit **{pageSize}** AND createdAt > **{after}** AND [userProp] = **{user}**
 - MySQL Pagination
   - 인덱스인 `id` 컬럼만 선택하는 limit 및 where 구문이 들어간 서브쿼리와 JOIN하는 것이 퍼포먼스가 가장 좋다고 한다.
+  - 참고한 자료
+    - [KOR: MySQL LIMIT + Offset 쿼리 성능 문제](https://elky84.github.io/2018/10/05/mysql/)
+    - [KOR: Pagination을 위한 최적화 SQL (LIMIT vs JOIN)](https://blog.lulab.net/database/optimize-pagination-sql-by-join-instead-of-limit/)
     ```sql
       SELECT id, xValue, yValue, zValue, createdAt
       FROM (
@@ -29,9 +32,17 @@
       JOIN Position p
       ON p.id = q.id
     ```
-  - 참고한 자료
-    - [MySQL LIMIT + Offset 쿼리 성능 문제](https://elky84.github.io/2018/10/05/mysql/)
-    - [Pagination을 위한 최적화 SQL (LIMIT vs JOIN)](https://blog.lulab.net/database/optimize-pagination-sql-by-join-instead-of-limit/)
+    - [ENG: Faster Pagination in Mysql – Why Order By With Limit and Offset is Slow?](https://www.eversql.com/faster-pagination-in-mysql-why-order-by-with-limit-and-offset-is-slow/)
+    ```sql
+    SELECT    *
+    FROM
+        events
+    WHERE
+        (date,id) > ('2010-07-12T10:29:47-07:00',111866)
+            AND event = 'editstart'
+    ORDER BY date, id
+    LIMIT 10
+    ```
 
 # Client
 ## Documents
