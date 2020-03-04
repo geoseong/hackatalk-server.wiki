@@ -43,8 +43,6 @@
 - Documents에 명시되어 있는 `src/utils.js`의 경로는 어디 있느냐?
   - [apollo fullstack-tutorial](https://github.com/apollographql/fullstack-tutorial) -> [start/server/src/utils.js](https://github.com/apollographql/fullstack-tutorial/blob/66431a74ab/start/server/src/utils.js)
 
-1) [Relay: GraphQL Cursor Connections Specification](https://facebook.github.io/relay/graphql/connections.htm)
-
 ### Query
 
 - `user`(**message**가 될 수도 있고..), `pageSize`, `after` argument를 받은 것을 이용
