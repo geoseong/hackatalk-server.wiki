@@ -33,6 +33,7 @@
 
 - Apollo style보다 Relay Style이 좀 더 최신이고 적절한 방법이라고 한다
   - [hackatalk-server: PR#62 - comment by @hyochan](https://github.com/dooboolab/hackatalk-server/pull/62#issuecomment-593312516)
+  - [GraphQL relay connection sql로 구현하기](https://hanpama.dev/posts/graphql-relay-connection-sql)
 - [graphql.org의 pagination](https://graphql.org/learn/pagination/) 페이지에서도 Relay Style을 제시하고 있다.
 
 
