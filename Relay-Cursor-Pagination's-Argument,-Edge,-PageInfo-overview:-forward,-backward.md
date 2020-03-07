@@ -33,3 +33,6 @@
   - **startCursor**
   - hasNextPage
   - **hasPreviousPage**
+
+# Edge Order
+![edge_order](https://user-images.githubusercontent.com/19166187/76146471-52677080-60d6-11ea-9434-d48772ffc319.png)
