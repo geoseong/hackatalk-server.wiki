@@ -1,5 +1,3 @@
-# Relay style cursor Pagination: Relay Cursor Connections Specification
-
 ## GraphQL API Exporer
 ### GitHub GraphQL API
 [GitHub GraphQL API Explorer](https://developer.github.com/v4/explorer/)
