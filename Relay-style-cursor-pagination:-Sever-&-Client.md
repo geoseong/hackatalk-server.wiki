@@ -9,7 +9,9 @@
 [GitHub GraphQL API Explorer](https://developer.github.com/v4/explorer/)
 - `search` query가 pagination이 구현 된 쿼리
 - Pagination Query: `get repositories`
-  - **query**
+  <details>
+    <summary>query</summary>
+
     ```graphql
     query { 
       search(query: "geoseong", type: REPOSITORY, first: 10) {
@@ -42,69 +44,76 @@
       }
     }
     ```
+  </details>
 
-  - **result**
+  <details>
+    <summary>result</summary>
+
     ```graphql
-      {
-        "data": {
-          "search": {
-            "codeCount": 0,
-            "issueCount": 0,
-            "userCount": 0,
-            "wikiCount": 0,
-            "edges": [
-              {
-                "cursor": "Y3Vyc29yOjE=",
-                "node": {
-                  "__typename": "Repository",
-                  "name": "geoseong",
-                  "description": null
-                }
-              },
-              {
-                "cursor": "Y3Vyc29yOjI=",
-                "node": {
-                  "__typename": "Repository",
-                  "name": "geoseong.github.io",
-                  "description": "geoseong's own blog"
-                }
-              },
-              {
-                "cursor": "Y3Vyc29yOjM=",
-                "node": {
-                  "__typename": "Repository",
-                  "name": "jquerymobile_geoseong_template",
-                  "description": "my custom jquerymobile template"
-                }
-              }
-            ],
-            "nodes": [
-              {
+    {
+      "data": {
+        "search": {
+          "codeCount": 0,
+          "issueCount": 0,
+          "userCount": 0,
+          "wikiCount": 0,
+          "edges": [
+            {
+              "cursor": "Y3Vyc29yOjE=",
+              "node": {
                 "__typename": "Repository",
                 "name": "geoseong",
                 "description": null
-              },
-              {
+              }
+            },
+            {
+              "cursor": "Y3Vyc29yOjI=",
+              "node": {
                 "__typename": "Repository",
                 "name": "geoseong.github.io",
                 "description": "geoseong's own blog"
-              },
-              {
+              }
+            },
+            {
+              "cursor": "Y3Vyc29yOjM=",
+              "node": {
                 "__typename": "Repository",
                 "name": "jquerymobile_geoseong_template",
                 "description": "my custom jquerymobile template"
               }
-            ],
-            "pageInfo": {
-              "endCursor": "Y3Vyc29yOjM=",
-              "hasNextPage": false
             }
+          ],
+          "nodes": [
+            {
+              "__typename": "Repository",
+              "name": "geoseong",
+              "description": null
+            },
+            {
+              "__typename": "Repository",
+              "name": "geoseong.github.io",
+              "description": "geoseong's own blog"
+            },
+            {
+              "__typename": "Repository",
+              "name": "jquerymobile_geoseong_template",
+              "description": "my custom jquerymobile template"
+            }
+          ],
+          "pageInfo": {
+            "endCursor": "Y3Vyc29yOjM=",
+            "hasNextPage": false
           }
         }
       }
+    }
     ```
+  </details>
+
 - Pagination Query: `get empty datas`
-  - **query**
+  <details>
+    <summary>query</summary>
+
     ```graphql
     query { 
       search(query: "--", type: USER, first: 10) {
@@ -130,7 +139,11 @@
       }
     }
     ```
-  - **result**
+  
+  </details>
+  <details>
+    <summary>result</summary>
+
     ```graphql
     {
       "data": {
@@ -150,6 +163,10 @@
       }
     }
     ```
+
+  </details>
+
+  
 
 ## Implementations
 
@@ -178,11 +195,11 @@
     }
     ```
 
-- Apollo style보다 Relay Style이 좀 더 최신이고 적절한 방법이라고 한다
-  - [hackatalk-server: PR#62 - comment by @hyochan](https://github.com/dooboolab/hackatalk-server/pull/62#issuecomment-593312516)
+- [hackatalk-server: PR#62 - comment by @hyochan](https://github.com/dooboolab/hackatalk-server/pull/62#issuecomment-593312516)
+- Blog
   - [GraphQL relay connection sql로 구현하기](https://hanpama.dev/posts/graphql-relay-connection-sql)
   - [Relay Connection에 totalCount는 포함되어야 할까?](https://hanpama.dev/posts/graphql-relay-connection-total-count)
-  - [GitHub Developer API v4: PageInfo](https://developer.github.com/v4/object/pageinfo/)
+- [GitHub Developer API v4: PageInfo](https://developer.github.com/v4/object/pageinfo/)
 - [graphql.org의 pagination](https://graphql.org/learn/pagination/) 페이지에서도 Relay Style을 제시하고 있다.
 
 
