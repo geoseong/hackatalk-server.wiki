@@ -4,6 +4,106 @@
 
 1) [Learn GraphQL: Pagination with Apollo client #10](https://www.youtube.com/watch?v=LhSEnRLRtN0&t=77s)
 
+## GraphQL API Exporer
+### GitHub GraphQL API
+[GitHub GraphQL API Explorer](https://developer.github.com/v4/explorer/)
+- `search` query가 pagination이 구현 된 쿼리
+- Query Example
+  - **query**
+    ```graphql
+    query { 
+      search(query: "geoseong", type: REPOSITORY, first: 10) {
+        codeCount
+        issueCount
+        userCount
+        wikiCount
+        edges {
+          cursor
+          node {
+            __typename
+            ... on Repository {
+              name
+              description
+            }
+          }
+        }
+        nodes {
+          __typename
+          ... on Repository {
+            name
+            description
+          }
+        }
+        pageInfo {
+          endCursor
+          hasNextPage
+          
+        }
+      }
+    }
+    ```
+
+  - **result**
+    ```graphql
+      {
+        "data": {
+          "search": {
+            "codeCount": 0,
+            "issueCount": 0,
+            "userCount": 0,
+            "wikiCount": 0,
+            "edges": [
+              {
+                "cursor": "Y3Vyc29yOjE=",
+                "node": {
+                  "__typename": "Repository",
+                  "name": "geoseong",
+                  "description": null
+                }
+              },
+              {
+                "cursor": "Y3Vyc29yOjI=",
+                "node": {
+                  "__typename": "Repository",
+                  "name": "geoseong.github.io",
+                  "description": "geoseong's own blog"
+                }
+              },
+              {
+                "cursor": "Y3Vyc29yOjM=",
+                "node": {
+                  "__typename": "Repository",
+                  "name": "jquerymobile_geoseong_template",
+                  "description": "my custom jquerymobile template"
+                }
+              }
+            ],
+            "nodes": [
+              {
+                "__typename": "Repository",
+                "name": "geoseong",
+                "description": null
+              },
+              {
+                "__typename": "Repository",
+                "name": "geoseong.github.io",
+                "description": "geoseong's own blog"
+              },
+              {
+                "__typename": "Repository",
+                "name": "jquerymobile_geoseong_template",
+                "description": "my custom jquerymobile template"
+              }
+            ],
+            "pageInfo": {
+              "endCursor": "Y3Vyc29yOjM=",
+              "hasNextPage": false
+            }
+          }
+        }
+      }
+    ```
+
 ## Implementations
 
 ### Server
