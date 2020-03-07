@@ -1,9 +1,5 @@
 # Relay style cursor Pagination: Relay Cursor Connections Specification
 
-## Tutorial Videos
-
-1) [Learn GraphQL: Pagination with Apollo client #10](https://www.youtube.com/watch?v=LhSEnRLRtN0&t=77s)
-
 ## GraphQL API Exporer
 ### GitHub GraphQL API
 [GitHub GraphQL API Explorer](https://developer.github.com/v4/explorer/)
