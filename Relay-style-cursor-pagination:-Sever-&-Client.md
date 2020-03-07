@@ -8,7 +8,7 @@
 ### GitHub GraphQL API
 [GitHub GraphQL API Explorer](https://developer.github.com/v4/explorer/)
 - `search` query가 pagination이 구현 된 쿼리
-- Query Example
+- Pagination Query: `get repositories`
   - **query**
     ```graphql
     query { 
@@ -102,6 +102,53 @@
           }
         }
       }
+    ```
+- Pagination Query: `get empty datas`
+  - **query**
+    ```graphql
+    query { 
+      search(query: "--", type: USER, first: 10) {
+        codeCount
+        issueCount
+        userCount
+        wikiCount
+        edges {
+          cursor
+          node {
+            ... on User {
+              name
+              bioHTML
+            }
+          }
+        }
+        pageInfo {
+          endCursor
+          hasNextPage
+          startCursor
+          hasPreviousPage
+        }
+      }
+    }
+    ```
+  - **result**
+    ```graphql
+    {
+      "data": {
+        "search": {
+          "codeCount": 0,
+          "issueCount": 0,
+          "userCount": 0,
+          "wikiCount": 0,
+          "edges": [],
+          "pageInfo": {
+            "endCursor": null,
+            "hasNextPage": false,
+            "startCursor": null,
+            "hasPreviousPage": false
+          }
+        }
+      }
+    }
     ```
 
 ## Implementations
