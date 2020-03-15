@@ -68,12 +68,12 @@
 
 ## Page Order
 ### Ordinary
-![edge_order](https://user-images.githubusercontent.com/19166187/76146471-52677080-60d6-11ea-9434-d48772ffc319.png)
+![edge_order](https://user-images.githubusercontent.com/19166187/76693904-9565ad00-66af-11ea-9768-84440575a0dd.png)
 
 - ~(Trash Thought) Forward~
 
-![edge_order_forward](https://user-images.githubusercontent.com/19166187/76147445-990d9880-60df-11ea-9c23-d7c45043224c.png)
+![edge_order_forward](https://user-images.githubusercontent.com/19166187/76693906-972f7080-66af-11ea-9629-65a85ce096f8.png)
 
 - ~(Trash Thought) Backward~
 
-![edge_order_backward](https://user-images.githubusercontent.com/19166187/76147444-96ab3e80-60df-11ea-95df-84b5ab10dafd.png)
+![edge_order_backward](https://user-images.githubusercontent.com/19166187/76693908-98609d80-66af-11ea-893d-0796f7d3401f.png)
