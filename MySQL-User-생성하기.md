@@ -11,6 +11,14 @@ mysql -p
 ```
 CREATE USER 'hackatalk'@'localhost' IDENTIFIED BY '{password}';
 ```
+**MySQL 8.x 버전** 이후라면 이런 메시지가 뜰 수 있다. 참고로 DBeaver에서 connection 시도를 했을 때이다.
+```
+Unable to load authentication plugin 'caching_sha2_password'.
+```
+그래서 아래처럼 유저 정보를 바꾼다
+```
+ALTER USER 'hackatalk'@'localhost' IDENTIFIED WITH mysql_native_password BY '{password}';
+```
 
 ### 사용자에 사용권한 부여
 ```
